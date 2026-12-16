@@ -9,7 +9,7 @@
     "start": "-- "
   },
   "treeSitter": {
-    "parserSource": "github:derekstride/tree-sitter-sql#4cd7224bfcf1fee23227c4d626760341c9b26772",
+    "parserSource": "github:derekstride/tree-sitter-sql#6d4b4c1d6000050a2dc6c3fb33b30cfdd8ae6a97",
     "wasmBuildTool": "tree-sitter-cli#v0.27.2",
     "grammar": "sql.wasm",
     "tagsQuerySupportsLocalPath": true,

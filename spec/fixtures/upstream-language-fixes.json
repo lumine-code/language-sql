@@ -148,5 +148,35 @@
   {
     "name": "LIKE escape clause",
     "text": "SELECT * FROM t WHERE value LIKE 'a!_%' ESCAPE '!';\n"
+  },
+  {
+    "name": "T-SQL identity columns and named table constraints",
+    "text": "CREATE TABLE widgets (\n  id INT IDENTITY (100, 5) PRIMARY KEY,\n  counter INT IDENTITY,\n  name VARCHAR(50),\n  parent_id INT,\n  CONSTRAINT uniq_widgets UNIQUE (name),\n  CONSTRAINT fk_parent FOREIGN KEY (parent_id) REFERENCES parent (id),\n);\nSELECT 1 AS identity;\n",
+    "types": {
+      "keyword_identity": 2,
+      "constraint": 2
+    },
+    "field": {
+      "type": "column_definition",
+      "field": "seed",
+      "text": "100"
+    },
+    "scopes": [
+      {
+        "needle": "IDENTITY (",
+        "contains": "entity.other.attribute-name.sql"
+      },
+      {
+        "needle": "INT IDENTITY,",
+        "offset": 4,
+        "contains": "entity.other.attribute-name.sql"
+      },
+      {
+        "needle": "AS identity",
+        "offset": 3,
+        "contains": "variable.other.sql",
+        "excludes": "entity.other.attribute-name.sql"
+      }
+    ]
   }
 ]
