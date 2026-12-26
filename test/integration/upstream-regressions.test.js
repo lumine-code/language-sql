@@ -1,15 +1,11 @@
-const { describe, beforeEach, afterEach, it } = require("node:test");
+const { describe, beforeEach, it } = require("node:test");
 const assert = require("node:assert/strict");
 describe("SQL upstream scanner regressions", () => {
   let editor;
 
-  beforeEach(async () => {
-    await lumine.packages.activatePackage("language-sql");
-    editor = await lumine.workspace.open();
-    editor.setGrammar(lumine.grammars.grammarForScopeName("source.sql"));
+  beforeEach(async (t) => {
+    editor = await globalThis.grammarFixtures.open(t, "language-sql", "source.sql");
   });
-
-  afterEach(() => editor?.destroy());
 
   it("preserves separate named dollar quotes during incremental edits and undo", async () => {
     editor.setText(
