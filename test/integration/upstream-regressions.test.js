@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("SQL upstream scanner regressions", () => {
   let editor;
 
@@ -14,9 +16,9 @@ describe("SQL upstream scanner regressions", () => {
       "CREATE PROCEDURE p() LANGUAGE SQL AS $body$ SELECT 1; $body$;\n" +
         "CREATE PROCEDURE q() LANGUAGE SQL AS $other$ SELECT 2; $other$;\n",
     );
-    expect(await editor.whenGrammarSettled()).toBe(true);
+    assert.equal(await editor.whenGrammarSettled(), true);
     const rootNode = () => editor.getSyntaxNodeAtBufferPosition([0, 0], (node) => !node.parent);
-    expect(rootNode().hasError).toBe(false);
+    assert.equal(rootNode().hasError, false);
     editor.getBuffer().clearUndoStack();
     const column = editor.lineTextForBufferRow(0).indexOf("1");
     editor.setTextInBufferRange(
@@ -26,11 +28,11 @@ describe("SQL upstream scanner regressions", () => {
       ],
       "10",
     );
-    expect(await editor.whenGrammarSettled()).toBe(true);
-    expect(rootNode().hasError).toBe(false);
+    assert.equal(await editor.whenGrammarSettled(), true);
+    assert.equal(rootNode().hasError, false);
     editor.undo();
-    expect(await editor.whenGrammarSettled()).toBe(true);
-    expect(rootNode().hasError).toBe(false);
-    expect(rootNode().descendantsOfType("create_procedure").length).toBe(2);
+    assert.equal(await editor.whenGrammarSettled(), true);
+    assert.equal(rootNode().hasError, false);
+    assert.equal(rootNode().descendantsOfType("create_procedure").length, 2);
   });
 });

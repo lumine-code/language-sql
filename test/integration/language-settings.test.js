@@ -1,7 +1,8 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("language-sql editing defaults", () => {
   let editor;
   beforeEach(async () => {
-    jasmine.useRealClock();
     await lumine.packages.activatePackage("language-source");
     await lumine.packages.activatePackage("language-sql");
 
@@ -18,15 +19,15 @@ describe("language-sql editing defaults", () => {
     await editor.whenGrammarSettled();
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.lineTextForBufferRow(0)).toBe("-- SELECT value FROM records;");
+    assert.equal(editor.lineTextForBufferRow(0), "-- SELECT value FROM records;");
     await editor.toggleLineCommentsForBufferRows(0, editor.getLastBufferRow());
     await editor.whenGrammarSettled();
-    expect(editor.getText()).toBe("SELECT value FROM records;");
+    assert.equal(editor.getText(), "SELECT value FROM records;");
   });
 
   it("provides real block delimiters to snippet and comment consumers", async () => {
     const delimiters = await editor.getCommentDelimitersForBufferPosition([0, 0]);
-    expect(delimiters.block).toEqual(["/*", "*/"]);
-    expect(delimiters.line).toBe("--");
+    assert.deepEqual(delimiters.block, ["/*", "*/"]);
+    assert.equal(delimiters.line, "--");
   });
 });
